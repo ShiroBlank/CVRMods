@@ -1,0 +1,7 @@
+bin/
+obj/
+data/
+**/bin/
+**/obj/
+Server.Tests/
+Client/

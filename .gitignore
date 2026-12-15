@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+*.dll
+*.pdb
+dist/
+SocialExtensions/deploy/out/
+
+# Local data and secrets (never commit these)
+SocialExtensions/dev/data/
+SocialExtensions/dev/admin-password.txt
+SocialExtensions/dev/seed/seeded.json
+SocialExtensions/Server/data/
+*.env
+appsettings.Development.json
+autologin.profile
+
+# Editors / OS
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
