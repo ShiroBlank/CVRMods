@@ -4,13 +4,13 @@ A ChilloutVR MelonLoader mod by **Kneesox**, plus the small server it talks to (
 
 - **Profile banners**: an image behind the left sidebar of the large-menu profile page (picture, name, pronouns, rank), fading out downwards.
 - **Your choice of whose banners you see**: Nobody, Friends (default), Friends + people in your instance, or Everyone.
-- **Friend status colours** (with the AutoAccept mod): Ask = green, All = cyan, Select = orange ("Away"), DND = red, offline = grey. Only **mutual friends** can read your status. The server enforces this, even against direct API calls.
+- **Friend status colours**: Ask / Select = green, All = cyan, DND = red (from the AutoAccept mod), **Away = yellow** after 10 minutes idle, offline = grey. Only **mutual friends** can read your status. The server enforces this, even against direct API calls.
 - **Moderation**: every banner can be reported from the profile page. A web admin panel lets moderators review reports, remove images, ban users and more. Optional Discord notifications.
 - **Safe by design**: no ModNetwork, players never connect to each other, your CVR AccessKey never leaves the game, and the menu only loads banner images from the Social Extensions server.
 
 See [DESIGN.md](DESIGN.md) for how everything works and why.
 
-**Download:** [latest release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.4.0). It has the mod (`SocialExtensions.dll`) and the server bundle (`socialext-server-x64.tar.gz`).
+**Download:** [latest release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.5.0). It has the mod (`SocialExtensions.dll`) and the server bundle (`socialext-server-x64.tar.gz`).
 
 ## Layout
 
@@ -25,7 +25,7 @@ See [DESIGN.md](DESIGN.md) for how everything works and why.
 ## For players
 
 ### Installing
-Download `SocialExtensions.dll` from the [latest release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.4.0), put it in `ChilloutVR/Mods`, and start the game. The mod always connects to `https://socialext.kneesox.moe`. That address is built in, not a setting, so the mod can't be pointed at another server.
+Download `SocialExtensions.dll` from the [latest release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.5.0), put it in `ChilloutVR/Mods`, and start the game. The mod always connects to `https://socialext.kneesox.moe`. That address is built in, not a setting, so the mod can't be pointed at another server.
 
 The first time you log in, the mod proves you own your account (see below). Then a one-time **welcome popup** explains the banner rules and tells you whether you can upload yet.
 
@@ -35,7 +35,10 @@ In `UserData/MelonPreferences.cfg`, under `[SocialExtensions]`:
 | Preference | Default | |
 |---|---|---|
 | `ShowDecorationsFrom` | `Friends` | Whose banners you see: `Nobody`, `Friends`, `FriendsAndInstance`, `Everyone`. Your own banner always shows. |
-| `ShareInviteStatus` | `true` | Share your AutoAccept mode with mutual friends |
+| `ShareInviteStatus` | `true` | Share your status (AutoAccept mode, or Away) with mutual friends |
+| `AfkMinutes` | `10` | Show you as **Away** after this many minutes without input. `0` = never. |
+
+**Away** means no keyboard, mouse or controller input for `AfkMinutes` minutes. In VR, moving the headset also counts as activity. Time with the game's own AFK on (the AFK key, or the headset taken off) counts as idle. Away works without AutoAccept too. *Do Not Disturb* is never replaced by Away.
 | `ColorFriendStatuses` | `true` | Colour friend dots by status, grey when offline |
 
 Every copy of the mod reports which players in your instance CVR marks as **New User**. This is always on, because it's what enforces the upload rules (see [Upload rules](#upload-rules)).

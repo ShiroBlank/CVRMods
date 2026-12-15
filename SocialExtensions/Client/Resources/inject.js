@@ -8,8 +8,9 @@
     if (window.__sxInjected) return;
     window.__sxInjected = true;
 
-    var STATUS_CLASSES = ['sx-st-ask', 'sx-st-all', 'sx-st-select', 'sx-st-dnd'];
-    var STATUS_LABEL = { ask: 'Online (asks before accepting invites)', all: 'Online (accepting invites)', select: 'Away', dnd: 'Do Not Disturb' };
+    var STATUS_CLASSES = ['sx-st-ask', 'sx-st-all', 'sx-st-select', 'sx-st-dnd', 'sx-st-away'];
+    var STATUS_LABEL = { ask: 'Online (asks before accepting invites)', all: 'Online (accepting invites)',
+        select: 'Online (accepting invites from some friends)', dnd: 'Do Not Disturb', away: 'Away' };
     var REASONS = [
         ['sexual', 'Sexual / NSFW'], ['violence', 'Violence / gore'], ['hate', 'Hate / slurs'],
         ['harassment', 'Harassment'], ['personal_info', 'Personal information'], ['impersonation', 'Impersonation'],
@@ -17,7 +18,7 @@
     ];
     var URL_OK = /^https?:\/\/[^\s"'()\\<>]+$/;
 
-    var statuses = {};      // userId -> ask | all | select | dnd (mutual friends only)
+    var statuses = {};      // userId -> ask | all | select | dnd | away (mutual friends only)
     var decorations = {};   // userId -> { url, imageId, canReport }
     var current = {};       // pageId -> userId currently shown
     var self = { connected: false, canUpload: false, hasBanner: false, message: '' };
@@ -70,8 +71,9 @@
             'body.sx-colors #user-detail .online-state.offline{background:#3d3d3d;}' +
             'body.sx-colors .friend .online-state.online.sx-st-ask,body.sx-colors #user-detail .online-state.online.sx-st-ask{background:#00cc00;}' +
             'body.sx-colors .friend .online-state.online.sx-st-all,body.sx-colors #user-detail .online-state.online.sx-st-all{background:#00c8d7;}' +
-            'body.sx-colors .friend .online-state.online.sx-st-select,body.sx-colors #user-detail .online-state.online.sx-st-select{background:#ff8c00;}' +
-            'body.sx-colors .friend .online-state.online.sx-st-dnd,body.sx-colors #user-detail .online-state.online.sx-st-dnd{background:#cc0000;}';
+            'body.sx-colors .friend .online-state.online.sx-st-select,body.sx-colors #user-detail .online-state.online.sx-st-select{background:#00cc00;}' +
+            'body.sx-colors .friend .online-state.online.sx-st-dnd,body.sx-colors #user-detail .online-state.online.sx-st-dnd{background:#cc0000;}' +
+            'body.sx-colors .friend .online-state.online.sx-st-away,body.sx-colors #user-detail .online-state.online.sx-st-away{background:#f2c200;}';
         var s = document.createElement('style');
         s.id = 'sx-style';
         s.textContent = css;

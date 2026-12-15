@@ -26,14 +26,15 @@ Anyone may *request* a challenge for any account id, so there's deliberately no 
 
 ## Detailed status privacy (AutoAccept integration)
 
-The CVR API only exposes online/offline. Detailed status (Ask / All / Away / DND) exists only on our server:
+The CVR API only exposes online/offline. Detailed status (Ask / All / Select / DND / Away) exists only on our server:
 
 - The client reads AutoAccept's MelonPref `[AutoAccept] invite_status` (`Ask`, `AllFriends`, `SelectCategories`, `DoNotDisturb`). It doesn't reference the AutoAccept DLL, so nothing breaks if AutoAccept is missing or changes.
-- The client publishes its status (`PUT /me/presence`, heartbeat every 5 minutes) and its friend id list (`PUT /me/friends`).
+- **Away:** the client also tracks idleness (`Afk.cs`). The player counts as active on keyboard, mouse or controller input, game movement, look or buttons, or, in VR, head movement beyond about 4° or 4 cm. While the game's own `PlayerSetup.IsAFK` is on (the AFK key, or the headset taken off), nothing counts as activity. After `AfkMinutes` (default 10, 0 = off) without activity, the published status becomes `away` instead of the AutoAccept mode. The exception is `dnd`, which is kept. Away also works without AutoAccept.
+- The client publishes its status (`PUT /me/presence`; checked every 5 seconds, sent on change, heartbeat every 5 minutes) and its friend id list (`PUT /me/friends`).
 - `POST /presence/query` returns user T's status to requester R **only if R is in T's friend list and T is in R's friend list** (mutual). Anyone else gets nothing, exactly as if T had no status, so the API can't be used to probe. A status without a heartbeat for 15 minutes counts as unknown.
 - Friend lists are only used for this check and are never returned by any endpoint.
 
-Friend list colours (online dot): Ask = green, All = cyan, Select ("Away") = orange, DND = red. Offline becomes grey instead of red. Friends without a known status keep the game's default green.
+Friend list colours (online dot): Ask = green, Select = green, All = cyan, Away = yellow, DND = red. Offline becomes grey instead of red. Friends without a known status keep the game's default green.
 
 ## Banners and seeing them
 

@@ -28,7 +28,7 @@ namespace SocialExtensions
 
     public class SocialExtensionsMod : MelonMod
     {
-        public const string Version = "1.4.0";
+        public const string Version = "1.5.0";
 
         /// <summary>
         /// The Social Extensions server. Fixed on purpose: it isn't a setting, so nobody can point the mod (and the
@@ -38,6 +38,7 @@ namespace SocialExtensions
         internal static MelonPreferences_Entry<DecorationVisibility> ShowDecorationsFrom;
         internal static MelonPreferences_Entry<bool> ShareInviteStatus;
         internal static MelonPreferences_Entry<bool> ColorFriendStatuses;
+        internal static MelonPreferences_Entry<int> AfkMinutes;
 
         private static readonly ConcurrentQueue<Action> MainThread = new ConcurrentQueue<Action>();
 
@@ -51,13 +52,16 @@ namespace SocialExtensions
             ShowDecorationsFrom = cat.CreateEntry("ShowDecorationsFrom", DecorationVisibility.Friends, "Show decorations from",
                 "Whose profile banners you see: Nobody, Friends, FriendsAndInstance or Everyone. Your own is always shown to you.");
             ShareInviteStatus = cat.CreateEntry("ShareInviteStatus", true, "Share invite status with friends",
-                "Publish your AutoAccept invite mode (Ask/All/Away/DND) to mutual friends who also use Social Extensions.");
+                "Publish your status (AutoAccept invite mode, or Away when you're idle) to mutual friends who also use Social Extensions.");
             ColorFriendStatuses = cat.CreateEntry("ColorFriendStatuses", true, "Colour friend statuses",
-                "Friends list dots: Ask = green, All = cyan, Away = orange, DND = red, offline = grey.");
+                "Friends list dots: Ask / Select = green, All = cyan, Away = yellow, DND = red, offline = grey.");
+            AfkMinutes = cat.CreateEntry("AfkMinutes", 10, "Away after (minutes)",
+                "Show you as Away to friends after this many minutes without input (or with the game's AFK on). 0 = never. Do Not Disturb is kept as it is.");
 
             ShowDecorationsFrom.OnEntryValueChanged.Subscribe((_, _) => RunOnMain(Decorations.ClearCache));
             ColorFriendStatuses.OnEntryValueChanged.Subscribe((_, _) => RunOnMain(Menu.PushConfig));
             ShareInviteStatus.OnEntryValueChanged.Subscribe((_, _) => RunOnMain(Presence.ForcePublish));
+            AfkMinutes.OnEntryValueChanged.Subscribe((_, _) => RunOnMain(Presence.ForcePublish));
 
             if (!SxApi.SetBaseUrl(ServerUrl))
                 MelonLogger.Error($"Built-in server URL \"{ServerUrl}\" is invalid; online features are off.");
@@ -79,6 +83,7 @@ namespace SocialExtensions
             }
 
             float now = Time.unscaledTime;
+            Afk.Tick(now);
             if (_nextVerifyAttempt >= 0f && now >= _nextVerifyAttempt)
             {
                 _nextVerifyAttempt = -1f;

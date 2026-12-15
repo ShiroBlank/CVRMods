@@ -18,7 +18,7 @@ public enum ReportError { None, NotFound, OwnImage, Banned, AlreadyReported }
 
 public static class InviteStatuses
 {
-    public static readonly HashSet<string> All = new() { "ask", "all", "select", "dnd" };
+    public static readonly HashSet<string> All = new() { "ask", "all", "select", "dnd", "away" };
 }
 
 public static class ReportReasons

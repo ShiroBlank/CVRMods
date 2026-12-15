@@ -31,7 +31,7 @@ namespace SocialExtensions
         private static bool _busy;
         private static int _gen; // bumped by Reset so late responses from an old session are ignored
 
-        /// <summary>userId -> ask | all | select | dnd, for mutual friends who share it.</summary>
+        /// <summary>userId -> ask | all | select | dnd | away, for mutual friends who share it.</summary>
         internal static Dictionary<string, string> FriendStatuses { get; private set; } = new Dictionary<string, string>();
 
         public static void Reset()
@@ -73,6 +73,17 @@ namespace SocialExtensions
             }
         }
 
+        /// <summary>
+        /// What to publish: Away while idle (works without AutoAccept too), otherwise the AutoAccept mode.
+        /// Do Not Disturb is never replaced: it was set on purpose, and red says more than yellow.
+        /// </summary>
+        internal static string CurrentStatus()
+        {
+            string mode = ReadAutoAcceptStatus();
+            if (mode != "dnd" && Afk.IsAway) return "away";
+            return mode;
+        }
+
         /// <summary>Current CVR friend ids. Main thread only (reads the game's dictionary).</summary>
         internal static List<string> CurrentFriendIds()
         {
@@ -88,7 +99,7 @@ namespace SocialExtensions
             if (now >= _nextStatusCheck)
             {
                 _nextStatusCheck = now + StatusCheckInterval;
-                string want = SocialExtensionsMod.ShareInviteStatus.Value ? ReadAutoAcceptStatus() : null;
+                string want = SocialExtensionsMod.ShareInviteStatus.Value ? CurrentStatus() : null;
                 if (!_publishedOnce || want != _published || (want != null && now >= _nextHeartbeat))
                 {
                     _nextHeartbeat = now + HeartbeatInterval;
@@ -178,7 +189,7 @@ namespace SocialExtensions
                     foreach (var p in statuses.Properties())
                     {
                         var v = p.Value.Type == JTokenType.String ? (string)p.Value : null;
-                        if (v == "ask" || v == "all" || v == "select" || v == "dnd") merged[p.Name] = v;
+                        if (v == "ask" || v == "all" || v == "select" || v == "dnd" || v == "away") merged[p.Name] = v;
                     }
                 }
                 SocialExtensionsMod.RunOnMain(() =>

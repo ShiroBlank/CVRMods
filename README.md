@@ -4,7 +4,7 @@ ChilloutVR [MelonLoader](https://github.com/LavaGang/MelonLoader) mods by **Knee
 
 | Mod | Version | What it does | Download |
 |---|---|---|---|
-| [Social Extensions](SocialExtensions/) | 1.4.0 | Profile banners, friends-only detailed status colours (with AutoAccept), and moderation | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.4.0) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/SocialExtensions-v1.4.0/SocialExtensions.dll) |
+| [Social Extensions](SocialExtensions/) | 1.5.0 | Profile banners, friends-only detailed status colours (with AutoAccept) and Away when idle, and moderation | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.5.0) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/SocialExtensions-v1.5.0/SocialExtensions.dll) |
 | [AnisotropicFiltering](AnisotropicFiltering/) | 1.0.1 | Anisotropic filtering settings for every texture, in Settings › Graphics | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/AnisotropicFiltering-v1.0.1/AnisotropicFiltering.dll) |
 | [YtDlpVersion](YtDlpVersion/) | 1.0.1 | Choose which yt-dlp the video player uses: stable, nightly, a specific release or your own URL | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/YtDlpVersion-v1.0.1) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/YtDlpVersion-v1.0.1/YtDlpVersion.dll) |
 
@@ -32,7 +32,7 @@ dotnet build AnisotropicFiltering -c Release -p:DeployToGame=true
 
 ## Releases
 
-Each mod is released separately, tagged `<Mod>-v<version>` (e.g. `SocialExtensions-v1.4.0`). The version lives in the mod's `MelonInfo` (`Mod.cs`). To publish one, bump it, run `./build-all.sh`, then create a GitHub release with that tag and attach the files from its `dist/` folder. Remember to update the table above.
+Each mod is released separately, tagged `<Mod>-v<version>` (e.g. `SocialExtensions-v1.5.0`). The version lives in the mod's `MelonInfo` (`Mod.cs`). To publish one, bump it, run `./build-all.sh`, then create a GitHub release with that tag and attach the files from its `dist/` folder. Remember to update the table above.
 
 ## License
 

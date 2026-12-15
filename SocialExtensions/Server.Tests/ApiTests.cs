@@ -403,6 +403,22 @@ public class PresenceTests
     }
 
     [Fact]
+    public async Task Away_status_reaches_mutual_friends_only()
+    {
+        using var f = new SxFactory();
+        var a = await f.Login();
+        var b = await f.Login();
+        var stranger = await f.Login();
+        await a.Client.PutAsJsonAsync("/api/v1/me/friends", new { friendIds = new[] { b.Id } });
+        await b.Client.PutAsJsonAsync("/api/v1/me/friends", new { friendIds = new[] { a.Id } });
+        Assert.Equal(HttpStatusCode.NoContent, (await a.Client.PutAsJsonAsync("/api/v1/me/presence", new { inviteStatus = "away" })).StatusCode);
+        var s = (await (await b.Client.PostAsJsonAsync("/api/v1/presence/query", new { userIds = new[] { a.Id } })).Json()).GetProperty("statuses");
+        Assert.Equal("away", s.GetProperty(a.Id).GetString());
+        var s2 = (await (await stranger.Client.PostAsJsonAsync("/api/v1/presence/query", new { userIds = new[] { a.Id } })).Json()).GetProperty("statuses");
+        Assert.False(s2.TryGetProperty(a.Id, out _));
+    }
+
+    [Fact]
     public async Task Stale_status_is_hidden_and_invalid_status_rejected()
     {
         using var f = new SxFactory();
