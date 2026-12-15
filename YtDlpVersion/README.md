@@ -2,7 +2,7 @@
 
 A ChilloutVR MelonLoader mod by **Kneesox**. Choose which version of [yt-dlp](https://github.com/yt-dlp/yt-dlp) the game downloads for its video players, instead of only the one CVR hands out. Handy when a site breaks and the fix is only in a newer (or nightly) build.
 
-**Download:** [latest release (https://github.com/shiroblank/CVRMods/releases/tag/YtDlpVersion-v1.0.1)](https://github.com/shiroblank/CVRMods/releases/tag/YtDlpVersion-v1.0.1)
+**Download:** [latest release (https://github.com/ShiroBlank/CVRMods/releases/tag/YtDlpVersion-v1.0.1)](https://github.com/ShiroBlank/CVRMods/releases/tag/YtDlpVersion-v1.0.1)
 
 ## Settings
 

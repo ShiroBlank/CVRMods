@@ -4,11 +4,11 @@ ChilloutVR [MelonLoader](https://github.com/LavaGang/MelonLoader) mods by **Knee
 
 | Mod | Version | What it does | Download |
 |---|---|---|---|
-| [Social Extensions](SocialExtensions/) | 1.4.0 | Profile banners, friends-only detailed status colours (with AutoAccept), and moderation | [Release](https://github.com/shiroblank/CVRMods/releases/tag/SocialExtensions-v1.4.0) · [DLL](https://github.com/shiroblank/CVRMods/releases/download/SocialExtensions-v1.4.0/SocialExtensions.dll) |
-| [AnisotropicFiltering](AnisotropicFiltering/) | 1.0.1 | Anisotropic filtering settings for every texture, in Settings › Graphics | [Release](https://github.com/shiroblank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1) · [DLL](https://github.com/shiroblank/CVRMods/releases/download/AnisotropicFiltering-v1.0.1/AnisotropicFiltering.dll) |
-| [YtDlpVersion](YtDlpVersion/) | 1.0.1 | Choose which yt-dlp the video player uses: stable, nightly, a specific release or your own URL | [Release](https://github.com/shiroblank/CVRMods/releases/tag/YtDlpVersion-v1.0.1) · [DLL](https://github.com/shiroblank/CVRMods/releases/download/YtDlpVersion-v1.0.1/YtDlpVersion.dll) |
+| [Social Extensions](SocialExtensions/) | 1.4.0 | Profile banners, friends-only detailed status colours (with AutoAccept), and moderation | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.4.0) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/SocialExtensions-v1.4.0/SocialExtensions.dll) |
+| [AnisotropicFiltering](AnisotropicFiltering/) | 1.0.1 | Anisotropic filtering settings for every texture, in Settings › Graphics | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/AnisotropicFiltering-v1.0.1/AnisotropicFiltering.dll) |
+| [YtDlpVersion](YtDlpVersion/) | 1.0.1 | Choose which yt-dlp the video player uses: stable, nightly, a specific release or your own URL | [Release](https://github.com/ShiroBlank/CVRMods/releases/tag/YtDlpVersion-v1.0.1) · [DLL](https://github.com/ShiroBlank/CVRMods/releases/download/YtDlpVersion-v1.0.1/YtDlpVersion.dll) |
 
-All releases: [https://github.com/shiroblank/CVRMods/releases](https://github.com/shiroblank/CVRMods/releases)
+All releases: [https://github.com/ShiroBlank/CVRMods/releases](https://github.com/ShiroBlank/CVRMods/releases)
 
 ## Installing
 

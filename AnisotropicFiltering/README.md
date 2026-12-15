@@ -2,7 +2,7 @@
 
 A ChilloutVR MelonLoader mod by **Kneesox**. Adds anisotropic filtering options to the game, so textures seen at an angle (floors, roads, walls) stay sharp instead of going blurry.
 
-**Download:** [latest release (https://github.com/shiroblank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1)](https://github.com/shiroblank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1)
+**Download:** [latest release (https://github.com/ShiroBlank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1)](https://github.com/ShiroBlank/CVRMods/releases/tag/AnisotropicFiltering-v1.0.1)
 
 ## Settings
 

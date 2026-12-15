@@ -10,7 +10,7 @@ A ChilloutVR MelonLoader mod by **Kneesox**, plus the small server it talks to (
 
 See [DESIGN.md](DESIGN.md) for how everything works and why.
 
-**Download:** [latest release](https://github.com/shiroblank/CVRMods/releases/tag/SocialExtensions-v1.4.0). It has the mod (`SocialExtensions.dll`) and the server bundle (`socialext-server-x64.tar.gz`).
+**Download:** [latest release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.4.0). It has the mod (`SocialExtensions.dll`) and the server bundle (`socialext-server-x64.tar.gz`).
 
 ## Layout
 
@@ -25,7 +25,7 @@ See [DESIGN.md](DESIGN.md) for how everything works and why.
 ## For players
 
 ### Installing
-Download `SocialExtensions.dll` from the [latest release](https://github.com/shiroblank/CVRMods/releases/tag/SocialExtensions-v1.4.0), put it in `ChilloutVR/Mods`, and start the game. The mod always connects to `https://socialext.kneesox.moe`. That address is built in, not a setting, so the mod can't be pointed at another server.
+Download `SocialExtensions.dll` from the [latest release](https://github.com/ShiroBlank/CVRMods/releases/tag/SocialExtensions-v1.4.0), put it in `ChilloutVR/Mods`, and start the game. The mod always connects to `https://socialext.kneesox.moe`. That address is built in, not a setting, so the mod can't be pointed at another server.
 
 The first time you log in, the mod proves you own your account (see below). Then a one-time **welcome popup** explains the banner rules and tells you whether you can upload yet.
 
