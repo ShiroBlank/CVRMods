@@ -220,3 +220,7 @@ cd Client && dotnet build -c Release -p:DeployToGame=true
 The second command builds the mod and copies it into `ChilloutVR/Mods`.
 
 `dev/run-dev-server.sh` runs a local server on `127.0.0.1:5080` with CVR verification switched off. That dev mode is refused unless the server's address is localhost. Because the mod's server address is built in, testing the mod against a local server means changing `ServerUrl` in `Client/Mod.cs`. The mod also only speaks HTTPS, so allow `http://127.0.0.1` in `SxApi.SetBaseUrl`. Rebuild afterwards, and don't ship that build.
+
+## License
+
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), copyright © 2026 Kneesox. See [LICENSE](../LICENSE).

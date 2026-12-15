@@ -33,3 +33,10 @@ dotnet build AnisotropicFiltering -c Release -p:DeployToGame=true
 ## Releases
 
 Each mod is released separately, tagged `<Mod>-v<version>` (e.g. `SocialExtensions-v1.4.0`). The version lives in the mod's `MelonInfo` (`Mod.cs`). To publish one, bump it, run `./build-all.sh`, then create a GitHub release with that tag and attach the files from its `dist/` folder. Remember to update the table above.
+
+## License
+
+Copyright © 2026 Kneesox. All mods in this repository are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0); the full text is in [LICENSE](LICENSE). In short, you may share and adapt them if you:
+- **credit** Kneesox and link to this repository;
+- **don't use them commercially**;
+- **share your changes under the same licence**.

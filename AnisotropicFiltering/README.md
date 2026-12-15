@@ -14,3 +14,7 @@ Two dropdowns appear in **Settings › Graphics**, right after *Mirror Anti-Alia
 | `Level` | `16` | `2`, `4`, `8` or `16`. With Forced On, the level every texture uses. With Per Texture, the maximum allowed. |
 
 The mod re-applies your choice whenever something else (such as a graphics quality change) resets it.
+
+## License
+
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), copyright © 2026 Kneesox. See [LICENSE](../LICENSE).

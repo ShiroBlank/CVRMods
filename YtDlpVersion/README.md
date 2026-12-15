@@ -18,3 +18,7 @@ In `MelonPreferences.cfg` under `[YtDlpVersion]`. Changes made while the game is
 | `AvailableStableVersions` / `AvailableNightlyVersions` | | Read-only: the last 10 tags of each, refreshed from GitHub every launch |
 
 Official stable and nightly downloads are checked against yt-dlp's published SHA-256 sums before they're used.
+
+## License
+
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), copyright © 2026 Kneesox. See [LICENSE](../LICENSE).
